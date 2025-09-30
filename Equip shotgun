@@ -1,12 +1,13 @@
-Auto kill Obama select shotgun 
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
+
 -- GUI Setup
 local player = game.Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local screenGui = Instance.new("ScreenGui")
 screenGui.Parent = playerGui
 screenGui.Name = "ToggleButtonGui"
+
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 200, 0, 50)
 button.Position = UDim2.new(0.5, -100, 0.8, -25)
@@ -14,56 +15,63 @@ button.Text = "Enable"
 button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
 button.TextColor3 = Color3.fromRGB(255, 255, 255)
 button.Parent = screenGui
+
 -- Variables
 local isEnabled = false
 local connection
--- Function to run 5824 times per second
+
+-- Function to run 25000000000 times per second
 local function scriptToRun()
-local args = {
-game:GetService("Players").LocalPlayer.Character:WaitForChild("Shotgun"),
-{
-p = vector.create(-53.92750549316406, 31.331315994262695, -176.96157836914062),
-pid = 1,
-part = workspace:WaitForChild("Obama"):WaitForChild("Obamahead"):WaitForChild("Head"):WaitForChild("Handle"),
-d = 111.15410614013672,
-maxDist = 111.10295867919922,
-h = workspace:WaitForChild("Obama"):WaitForChild("Humanoid"),
-m = Enum.Material.Neon,
-n = vector.create(-0.7496939897537231, -0.15681253373622894, 0.6429381370544434),
-t = 0.7610796793550435,
-sid = 10
-}
-}
-game:GetService("ReplicatedStorage"):WaitForChild("WeaponsSystem"):WaitForChild("Network"):WaitForChild("WeaponHit"):FireServer(unpack(args))
+    local args = {
+        game:GetService("Players").LocalPlayer.Character:WaitForChild("Shotgun"),
+        {
+            p = vector.create(-53.92750549316406, 31.331315994262695, -176.96157836914062),
+            pid = 1,
+            part = workspace:WaitForChild("Obama"):WaitForChild("Obamahead"):WaitForChild("Head"):WaitForChild("Handle"),
+            d = 111.15410614013672,
+            maxDist = 111.10295867919922,
+            h = workspace:WaitForChild("Obama"):WaitForChild("Humanoid"),
+            m = Enum.Material.Neon,
+            n = vector.create(-0.7496939897537231, -0.15681253373622894, 0.6429381370544434),
+            t = 0.7610796793550435,
+            sid = 10
+        }
+    }
+    game:GetService("ReplicatedStorage"):WaitForChild("WeaponsSystem"):WaitForChild("Network"):WaitForChild("WeaponHit"):FireServer(unpack(args))
 end
+
 -- Toggle function
 local function toggleScript()
-isEnabled = not isEnabled
-button.Text = isEnabled and "Disable" or "Enable"
-button.BackgroundColor3 = isEnabled and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(0, 170, 255)
-if isEnabled then
--- Calculate wait time for 25000000000000000000000 executions per second (1/25000000000000000000000 seconds)
-local waitTime = 1/25000000000000000000000
--- Connect to RunService for high-frequency execution
-connection = RunService.Heartbeat:Connect(function()
-if isEnabled then
-scriptToRun()
-wait(waitTime)
+    isEnabled = not isEnabled
+    button.Text = isEnabled and "Disable" or "Enable"
+    button.BackgroundColor3 = isEnabled and Color3.fromRGB(0, 255, 0) or Color3.fromRGB(0, 170, 255)
+    
+    if isEnabled then
+        -- Calculate wait time for 25000000000 executions per second (1/25000000000 seconds)
+        local waitTime = 1/25000000000
+        
+        -- Connect to RunService for high-frequency execution
+        connection = RunService.Heartbeat:Connect(function()
+            if isEnabled then
+                scriptToRun()
+                wait(waitTime)
+            end
+        end)
+    else
+        -- Disconnect when disabled
+        if connection then
+            connection:Disconnect()
+            connection = nil
+        end
+    end
 end
-end)
-else
--- Disconnect when disabled
-if connection then
-connection:Disconnect()
-connection = nil
-end
-end
-end
+
 -- Connect button click
 button.MouseButton1Click:Connect(toggleScript)
+
 -- Optional: Allow toggling with a key (e.g., 'E' key)
 UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
-if not gameProcessedEvent and input.KeyCode == Enum.KeyCode.E then
-toggleScript()
-end
+    if not gameProcessedEvent and input.KeyCode == Enum.KeyCode.E then
+        toggleScript()
+    end
 end)
